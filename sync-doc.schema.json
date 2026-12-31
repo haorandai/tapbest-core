@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cardwise.example/schemas/sync-doc-v2.schema.json",
+  "title": "Cardwise Canonical Sync Document v2",
+  "description": "Strict whitelist schema for cardwise.sync v2 cross-device sync. Excludes places, coordinates, alert preferences, extraFields, raw offer reviews, URLs, emails, and card numbers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "schemaVersion", "exportedAt", "origin", "clock", "records"],
+  "properties": {
+    "format": {
+      "const": "cardwise.sync"
+    },
+    "schemaVersion": {
+      "const": 2
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time",
+      "minLength": 10,
+      "maxLength": 40
+    },
+    "origin": {
+      "$ref": "#/$defs/SyncOrigin"
+    },
+    "clock": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "records": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cards", "offers", "recordedUses"],
+      "properties": {
+        "cards": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CardRecord" }
+        },
+        "offers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/OfferRecord" }
+        },
+        "recordedUses": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/RecordedUseRecord" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "SyncOrigin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform", "deviceId"],
+      "properties": {
+        "platform": { "enum": ["ios", "chrome"] },
+        "deviceId": { "type": "string", "minLength": 1, "maxLength": 200 }
+      }
+    },
+    "Category": {
+      "enum": [
+        "Dining",
+        "Drugstores",
+        "Groceries",
+        "Travel",
+        "Chase Travel",
+        "Gas",
+        "Online shopping",
+        "Other"
+      ]
+    },
+    "OfferCategory": {
+      "enum": [
+        "Dining",
+        "Drugstores",
+        "Groceries",
+        "Travel",
+        "Chase Travel",
+        "Gas",
+        "Online shopping",
+        "Other",
+        "Any category",
+        ""
+      ]
+    },
+    "Rates": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Dining": { "type": "number" },
+        "Drugstores": { "type": "number" },
+        "Groceries": { "type": "number" },
+        "Travel": { "type": "number" },
+        "Chase Travel": { "type": "number" },
+        "Gas": { "type": "number" },
+        "Online shopping": { "type": "number" },
+        "Other": { "type": "number" }
+      }
+    },
+    "PayPalRate": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rateBasis", "flatRate"],
+          "properties": {
+            "rateBasis": { "const": "flat" },
+            "flatRate": { "type": "number" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rateBasis", "rates"],
+          "properties": {
+            "rateBasis": { "const": "category" },
+            "rates": { "$ref": "#/$defs/Rates" }
+          }
+        }
+      ]
+    },
+    "RotatingBonus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["categories", "ratePercent", "startsAt", "expiresAt", "activated"],
+      "properties": {
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/Category" }
+        },
+        "ratePercent": { "type": "number", "exclusiveMinimum": 0 },
+        "startsAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "expiresAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "activated": { "type": "boolean" },
+        "capUsd": { "type": "number", "exclusiveMinimum": 0 },
+        "categoryVerified": { "type": "boolean" }
+      }
+    },
+    "RateReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reference", "checkedOn", "confirmed"],
+      "properties": {
+        "reference": { "type": "string", "maxLength": 160 },
+        "checkedOn": { "type": "string", "maxLength": 40 },
+        "confirmed": { "type": "boolean" }
+      }
+    },
+    "SharedLimit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["group", "remaining"],
+      "properties": {
+        "group": { "type": "string", "maxLength": 60 },
+        "remaining": { "type": ["number", "null"] }
+      }
+    },
+    "CardBody": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nickname", "comparisonEnabled", "rewardUnit", "rates"],
+      "properties": {
+        "nickname": { "type": "string", "maxLength": 48 },
+        "templateId": { "type": "string", "maxLength": 120 },
+        "addedOn": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "comparisonEnabled": { "type": "boolean" },
+        "rewardUnit": { "enum": ["cash-percent", "points", "unknown"] },
+        "centsPerPoint": { "type": "number", "minimum": 0.1, "maximum": 20 },
+        "rateBasis": { "enum": ["flat", "category"] },
+        "flatRate": { "type": "number" },
+        "rates": { "$ref": "#/$defs/Rates" },
+        "paypalRate": { "$ref": "#/$defs/PayPalRate" },
+        "paypalLinked": { "type": "boolean" },
+        "rotatingBonus": { "$ref": "#/$defs/RotatingBonus" },
+        "rateReview": { "$ref": "#/$defs/RateReview" },
+        "issuer": { "type": "string", "maxLength": 60 },
+        "caveat": { "type": "string", "maxLength": 240 }
+      }
+    },
+    "OfferBody": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cardId", "name", "type", "value", "minSpend", "category", "expiry", "expiryStatus"],
+      "properties": {
+        "cardId": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "name": { "type": "string", "maxLength": 60 },
+        "type": { "enum": ["percent", "cash", "points"] },
+        "value": { "type": "number" },
+        "minSpend": { "type": ["number", "null"] },
+        "category": { "$ref": "#/$defs/OfferCategory" },
+        "expiry": { "type": "string", "maxLength": 40 },
+        "expiryStatus": { "enum": ["date", "none", "unknown"] },
+        "stacking": { "enum": ["stackable", "exclusive", "unknown"] },
+        "remainingCap": { "type": ["number", "null"] },
+        "sharedLimit": { "$ref": "#/$defs/SharedLimit" },
+        "conditionsConfirmed": { "type": "boolean" },
+        "activationConfirmed": { "type": "boolean" },
+        "remainingUseConfirmed": { "type": "boolean" },
+        "reviewedAt": { "type": "string", "maxLength": 40 },
+        "sourceHost": { "type": "string", "maxLength": 200 },
+        "needsLocalReconfirmation": { "type": "boolean" }
+      }
+    },
+    "RecordedUseBody": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recordedAtIso",
+        "cardId",
+        "cardName",
+        "category",
+        "amountMinor",
+        "rewardLowerMinor",
+        "rewardUpperMinor",
+        "baselineMinor"
+      ],
+      "properties": {
+        "recordedAtIso": { "type": "string", "format": "date-time", "maxLength": 40 },
+        "cardId": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "cardName": { "type": "string", "maxLength": 60 },
+        "category": {
+          "enum": [
+            "Dining",
+            "Drugstores",
+            "Groceries",
+            "Travel",
+            "Chase Travel",
+            "Gas",
+            "Online shopping",
+            "Other",
+            ""
+          ]
+        },
+        "amountMinor": { "type": "integer", "minimum": 0, "maximum": 99999999 },
+        "rewardLowerMinor": { "type": ["integer", "null"], "minimum": -99999999, "maximum": 99999999 },
+        "rewardUpperMinor": { "type": ["integer", "null"], "minimum": -99999999, "maximum": 99999999 },
+        "baselineMinor": { "type": "integer", "minimum": 0, "maximum": 999999 },
+        "note": { "type": "string", "maxLength": 48 }
+      }
+    },
+    "RecordBase": {
+      "type": "object",
+      "required": ["id", "clock", "deviceId", "deleted", "body"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "clock": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "deviceId": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "deleted": { "type": "boolean" }
+      }
+    },
+    "CardRecord": {
+      "allOf": [
+        { "$ref": "#/$defs/RecordBase" },
+        {
+          "if": { "properties": { "deleted": { "const": true } } },
+          "then": { "properties": { "body": { "const": null } } },
+          "else": { "properties": { "body": { "$ref": "#/$defs/CardBody" } } }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "OfferRecord": {
+      "allOf": [
+        { "$ref": "#/$defs/RecordBase" },
+        {
+          "if": { "properties": { "deleted": { "const": true } } },
+          "then": { "properties": { "body": { "const": null } } },
+          "else": { "properties": { "body": { "$ref": "#/$defs/OfferBody" } } }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "RecordedUseRecord": {
+      "allOf": [
+        { "$ref": "#/$defs/RecordBase" },
+        {
+          "if": { "properties": { "deleted": { "const": true } } },
+          "then": { "properties": { "body": { "const": null } } },
+          "else": { "properties": { "body": { "$ref": "#/$defs/RecordedUseBody" } } }
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}

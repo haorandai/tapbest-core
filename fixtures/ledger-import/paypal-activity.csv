@@ -1,0 +1,11 @@
+# SYNTHETIC TEST DATA: invented merchants and amounts, no real account. See README.md.
+"Date","Time","TimeZone","Name","Type","Status","Currency","Gross","Fee","Net","Transaction ID","Reference Txn ID","Item Title"
+"10/07/2026","09:15:00","PDT","Demo Market","Express Checkout Payment","Completed","USD","-120.00","0.00","-120.00","TXN-DEMO-0010","","Gift basket (synthetic)"
+"10/08/2026","12:01:09","PDT","Demo Hardware","Express Checkout Payment","Completed","USD","-120.00","0.00","-120.00","TXN-DEMO-0001","","Garden tool set (synthetic)"
+"10/09/2026","08:30:00","PDT","","General Withdrawal","Completed","USD","-200.00","0.00","-200.00","TXN-DEMO-0004","",""
+"10/12/2026","10:00:00","PDT","","Bank Deposit to PP Account","Completed","USD","150.00","0.00","150.00","TXN-DEMO-0005","",""
+"10/14/2026","14:45:10","PDT","Sample Bookshop","Website Payment","Denied","USD","-45.00","0.00","-45.00","TXN-DEMO-0006","","Paperback (synthetic)"
+"10/16/2026","16:20:00","PDT","Demo Market","Website Payment","Completed","EUR","-30.00","0.00","-30.00","TXN-DEMO-0007","","Imported tea (synthetic)"
+"10/18/2026","11:11:11","PDT","Placeholder Cafe","Website Payment","Completed","USD","-7.00","","","TXN-DEMO-0008","","Coffee beans (synthetic)"
+"10/20/2026","13:05:00","PDT","Demo Hardware","Website Payment","Completed","USD","-19.99","0.00","-19.99","TXN-DEMO-0002","","Spare parts (synthetic)"
+"10/29/2026","09:40:00","PDT","Demo Hardware","Payment Refund","Completed","USD","19.99","0.00","19.99","TXN-DEMO-0003","TXN-DEMO-0002","Spare parts (synthetic)"

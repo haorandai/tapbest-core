@@ -1,0 +1,6 @@
+# SYNTHETIC TEST DATA: invented merchants and amounts, no real account. See README.md.
+Posted Date,Description,Amount,Type,Status,Reference
+10/09/2026,PAYPAL *DMHRDWRE 4029357733,120.00,Sale,Posted,A-1001
+10/13/2026,EXAMPLE OUTFITTERS 877-555-0142,85.00,Sale,Posted,A-1003
+10/22/2026,PAYPAL *DMHRDWRE 4029357733,19.99,Sale,Posted,A-1006
+10/22/2026,PLACEHOLDER CAFE,15.75,Sale,Pending,

@@ -1,0 +1,4 @@
+# SYNTHETIC TEST DATA: invented merchants and amounts, no real account. See README.md.
+"Date","Time","Name","Type","Status","Currency","Gross","Fee","Net","Transaction ID","Reference Txn ID","Item Title","Payment Source","Card Type"
+"11/01/2026","10:00:00","Demo Hardware","Express Checkout Payment","Completed","USD","-50.00","0.00","-50.00","TXN-DEMO-0011","","Work gloves (synthetic)","Credit Card","VISA"
+"11/02/2026","10:05:00","Demo Market","Website Payment","Completed","USD","-12.00","0.00","-12.00","TXN-DEMO-0012","","Jam (synthetic)","PayPal Balance",""

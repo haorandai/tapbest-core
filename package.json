@@ -1,0 +1,40 @@
+{
+  "name": "tapbest-core",
+  "version": "1.1.0",
+  "description": "Offline US credit card ranking, Q1 2027 rotating bonus, statement credit, SUB priority, and honest savings math engine powering TapBest.",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "homepage": "https://haorandai.com/tapbest/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/haorandai/tapbest-core.git"
+  },
+  "bugs": {
+    "url": "https://github.com/haorandai/tapbest-core/issues"
+  },
+  "author": "Haoran Dai",
+  "type": "module",
+  "sideEffects": false,
+  "scripts": {
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./selection": "./src/selection.ts",
+    "./sync-doc": "./src/sync-doc.ts",
+    "./merchant-caveats": "./src/merchant-caveats.ts",
+    "./extended-merchants": "./src/extended-merchants.ts",
+    "./extended-cards": "./src/extended-cards.ts",
+    "./ledger-import": "./src/statement-import.ts",
+    "./fixtures/*": "./fixtures/*"
+  },
+  "dependencies": {
+    "csv-parse": "7.0.3",
+    "ofx-js": "1.1.2"
+  },
+  "devDependencies": {
+    "@types/node": "25.9.9",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}
